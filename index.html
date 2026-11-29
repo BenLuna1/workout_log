@@ -417,15 +417,6 @@ table.ext .skb{font-size:15px;padding:6px 8px}
 .flags{gap:5px}
 .fl{font-size:11px;padding:3px 10px}
 tr.dn{background:color-mix(in srgb,var(--bg-section) 60%,transparent)}
-@media(max-width:820px){
-  table.ext tr{grid-template-columns:22px 40px 1fr 1fr 1fr 40px;row-gap:10px}
-  table.ext td:nth-child(3){grid-column:3/6;grid-row:1}
-  table.ext td:nth-child(4){grid-column:6;grid-row:1}
-  table.ext td:nth-child(5){grid-column:3;grid-row:2}
-  table.ext td:nth-child(6){grid-column:4;grid-row:2}
-  table.ext td:nth-child(7){grid-column:5;grid-row:2}
-  table.ext td:nth-child(8){grid-column:3/-1;grid-row:3}
-}
 
 /* ---- Sticky action bar ---- */
 .ar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;margin-top:6px;background:color-mix(in srgb,var(--bg-root) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--b1)}
@@ -472,9 +463,68 @@ tr.dn{background:color-mix(in srgb,var(--bg-section) 60%,transparent)}
 .fl.fs{color:var(--wn-tx)}
 .fl.fn{color:var(--tm);font-weight:600}
 .flags{gap:4px 12px}
+
+/* ================= Split layout (log + side column) ================= */
+/* nav row carries the day tiles */
+.nav{gap:16px 20px;flex-wrap:wrap}
+.nav .rib-w{margin-left:auto;padding:0;border:0;background:transparent;display:flex;justify-content:flex-end}
+.nav .rib-s{padding:0}
+.nav .dc{width:56px}
+.vt{padding:0 16px}
+body:not([data-view="log"]) .nav .rib-w{display:none}
+
+/* two columns */
+#sa{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:16px;align-items:start;padding:16px 22px 0}
+#sa>*{min-width:0}
+.sess-a{padding:0;container-type:inline-size}
+.act-w{padding:0}
+.rdb{margin:0!important}
+.unph{margin:0}
+.side-col{display:flex;flex-direction:column;gap:8px;position:sticky;top:12px}
+@media(max-width:1000px){#sa{grid-template-columns:minmax(0,1fr)}.side-col{position:static}}
+
+/* session header card */
+.sh{background:var(--bg-section);border:1px solid var(--b1);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.sh-top{display:flex;align-items:center;gap:14px;padding:10px 12px;flex-wrap:wrap}
+.sh .stbs{display:inline-flex;gap:2px;padding:3px;background:var(--bg-card);border-radius:11px;flex-wrap:nowrap}
+.stbs .stb{border:0;border-radius:9px;padding:0 14px;min-height:30px;background:transparent;color:var(--ts);font-weight:700;font-size:12px}
+.stbs .stb.act,.stbs .stb.s1.act,.stbs .stb.s2.act,.stbs .stb.s3.act,.stbs .stb.s4.act,.stbs .stb.r1.act,.stbs .stb.r2.act,.stbs .stb.r3.act{background:var(--ab);color:var(--on-ab);border:0}
+.sh-tt{flex:1;min-width:140px}
+.sh-tt b{display:block;font-size:15px;color:var(--tx);font-weight:700}
+.sh-tt span{font-size:11px;color:var(--tm)}
+.sh-cnt{font-size:12px;color:var(--ts);font-weight:600;white-space:nowrap}
+.sh .pb{margin:0;height:3px;border-radius:0}
+.sh .pbi{height:3px;border-radius:0}
+
+/* exercise cards: container-driven columns */
+table.ext tr{grid-template-columns:22px 34px minmax(170px,1fr) 70px 70px 70px 150px 30px;column-gap:12px;padding:10px 12px}
+table.ext .ni,table.ext .nsi{height:38px;font-size:16px}
+table.ext .flags{flex-direction:column;gap:2px;align-items:flex-start}
+@container (max-width:700px){
+  table.ext tr{grid-template-columns:22px 34px 1fr 1fr 1fr 34px;row-gap:10px}
+  table.ext td:nth-child(3){grid-column:3/6;grid-row:1}
+  table.ext td:nth-child(4){grid-column:6;grid-row:1}
+  table.ext td:nth-child(5){grid-column:3;grid-row:2}
+  table.ext td:nth-child(6){grid-column:4;grid-row:2}
+  table.ext td:nth-child(7){grid-column:5;grid-row:2}
+  table.ext td:nth-child(8){grid-column:3/-1;grid-row:3}
+  table.ext .flags{flex-direction:row;flex-wrap:wrap;gap:4px 12px}
+}
+
+/* side column cards */
+.side-col .cal-badge{background:var(--bg-section);border:1px solid var(--b1);border-radius:12px;padding:8px 12px;justify-content:center;font-size:12px}
+.act-w{background:var(--bg-section);border:1px solid var(--b1);border-radius:14px;padding:10px 12px}
+.act-w .ahdr{background:none;border:0;border-radius:0;padding:0 0 8px;margin:0}
+.act-w .ahdr-l{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);font-weight:700}
+.act-w .ac{background:var(--bg-card);padding:.5rem .6rem;border-radius:11px}
+.act-w .ap{font-size:11px;padding:3px 9px}
+.act-w .ap.sel{background:var(--ab);border-color:var(--ab);color:var(--on-ab)}
+.note-card{background:var(--bg-section);border:1px solid var(--b1);border-radius:14px;padding:10px 12px}
+.nc-h{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);font-weight:700;margin-bottom:8px}
+.note-card .nt{margin:0;min-height:64px;width:100%;border-radius:10px;font-size:12px}
 </style>
 </head>
-<body>
+<body data-view="log">
 <div id="root">
 <div class="hdr">
   <div class="hdr-l">
@@ -606,10 +656,10 @@ tr.dn{background:color-mix(in srgb,var(--bg-section) 60%,transparent)}
     <button class="vt" id="vt-goals">Goals</button>
     <button class="vt" id="vt-meas">Body</button>
   </div>
+  <div class="rib-w"><div class="rib-s" id="rib-s"><div class="sg" id="sg"></div></div></div>
 </div>
 
 <div id="lv">
-  <div class="rib-w"><div class="rib-s" id="rib-s"><div class="sg" id="sg"></div></div></div>
   <div class="wtw"><span class="wt-lbl">Week</span><div class="wts" id="wt"></div></div>
   <div id="sa"></div>
 </div>
@@ -1050,7 +1100,7 @@ function updMacro(){const ph=phFor(now());const pb=document.getElementById('pbad
 // Views
 const VIEW_EL={log:'lv',prog:'pv',meas:'mv',week:'wv',goals:'gv'};
 function showView(v){
-  CV=v;
+  CV=v;document.body.dataset.view=v;
   Object.keys(VIEW_EL).forEach(id=>{document.getElementById(VIEW_EL[id]).classList.toggle('open',id===v);});
   ['log','prog','meas','week','goals'].forEach(id=>{const btn=document.getElementById('vt-'+id);if(btn)btn.classList.toggle('act',id===v);});
   if(v==='prog')rdrProg();
@@ -1117,6 +1167,7 @@ function scrollToWeek(w){const cell=document.querySelector('#sg .dc[data-off="'+
 function scrollToDay(o){const cell=document.querySelector('#sg .dc[data-off="'+o+'"]');if(cell)cell.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
 function jtt(){const to=tOff();CW=Math.max(1,o2w(to));SO=to;if(!isR(to)&&DS[to])CS=DS[to];showView('log');rdrW();rdrS();rdrSA();}
 // Session area
+function mkSide(aw,cb,nta){const side=document.createElement('div');side.className='side-col';if(cb)side.appendChild(cb);side.appendChild(aw);if(nta){const nc=document.createElement('div');nc.className='note-card';const h=document.createElement('div');h.className='nc-h';h.textContent='Session note';nc.appendChild(h);nc.appendChild(nta);side.appendChild(nc);}return side;}
 function rdrSA(){
   const area=document.getElementById('sa');const o=aOff();area.innerHTML='';
   if(isR(o)){
@@ -1128,7 +1179,7 @@ function rdrSA(){
     stbsD.appendChild(rb2);
     rdb.appendChild(stbsD);
     area.appendChild(rdb);
-    const aw=document.createElement('div');aw.className='act-w';rdrAct(aw,o);area.appendChild(aw);return;
+    const aw=document.createElement('div');aw.className='act-w';rdrAct(aw,o);area.appendChild(mkSide(aw,null,null));return;
   }
   const wrapper=document.createElement('div');wrapper.className='sess-a';area.appendChild(wrapper);
   if(!DS[o]&&!SV[o]){
@@ -1138,23 +1189,25 @@ function rdrSA(){
     const rb2=document.createElement('button');rb2.className='stb';rb2.textContent='Rest';rb2.style.borderColor='#c8897a';rb2.addEventListener('click',()=>{if(!restOk(o))return;RT['r'+o]=1;delete DS[o];persist();rdrS();rdrSA();});stbsD.appendChild(rb2);
     shr.appendChild(stbsD);wrapper.appendChild(shr);
     const ph=document.createElement('div');ph.className='unph';ph.innerHTML='<div class="upi">📋</div><div>No session assigned — tap a session tab to assign one</div>';wrapper.appendChild(ph);
-    const aw=document.createElement('div');aw.className='act-w';rdrAct(aw,o);area.appendChild(aw);return;
+    const aw=document.createElement('div');aw.className='act-w';rdrAct(aw,o);area.appendChild(mkSide(aw,null,null));return;
   }
   const lkd=isLk(o,CS);const isPast=!!SV[o]&&o<tOff();
-  const shr=document.createElement('div');shr.className='shr';
+  const sh=document.createElement('div');sh.className='sh';
+  const shTop=document.createElement('div');shTop.className='sh-top';
   const stbsD=document.createElement('div');stbsD.className='stbs';stbsD.id='st';
   visibleSessions(CS).forEach(id=>{const b=document.createElement('button');b.className='stb '+id.toLowerCase()+(id===CS?' act':'');b.textContent=id;b.addEventListener('click',()=>{CS=id;if(SO!==null&&!isR(SO)&&!isLk(SO,id)){DS[SO]=id;persist();rdrS();}rdrStabs();rdrTable();});stbsD.appendChild(b);});
-  shr.appendChild(stbsD);
-  const cb=document.createElement('div');cb.className='cal-badge hidden';cb.id='cal-badge';cb.innerHTML='🔥 <span class="cv" id="dca">—</span> active · <span class="cv" id="dct">—</span> total';shr.appendChild(cb);
-  wrapper.appendChild(shr);
-  const sd=document.createElement('div');sd.className='sdc';sd.id='sd';sd.style.borderLeftColor=SC[CS];sd.textContent=sessMeta(CS).l+' — '+sessMeta(CS).d;wrapper.appendChild(sd);
-  const pbw=document.createElement('div');pbw.className='pb';pbw.innerHTML='<div class="pbi c-'+CS.toLowerCase()+'" id="pb" style="width:0%"></div>';wrapper.appendChild(pbw);
+  shTop.appendChild(stbsD);
+  const sd=document.createElement('div');sd.className='sh-tt';sd.id='sd';shTop.appendChild(sd);
+  const pcnt=document.createElement('span');pcnt.className='sh-cnt';pcnt.id='pcnt';shTop.appendChild(pcnt);
+  sh.appendChild(shTop);
+  const cb=document.createElement('div');cb.className='cal-badge hidden';cb.id='cal-badge';cb.innerHTML='🔥 <span class="cv" id="dca">—</span> active · <span class="cv" id="dct">—</span> total';
+  const pbw=document.createElement('div');pbw.className='pb';pbw.innerHTML='<div class="pbi c-'+CS.toLowerCase()+'" id="pb" style="width:0%"></div>';sh.appendChild(pbw);wrapper.appendChild(sh);
   if(isPast){const lkb=document.createElement('div');lkb.className='lkb';lkb.innerHTML='<span style="font-size:12px;color:var(--ts)">'+(lkd?'🔒':'🔓')+' '+fmt(dfo(o))+' — saved</span><div class="lt2"><span class="lto '+(lkd?'lk':'')+'" data-lk="1">🔒 Locked</span><span class="lto '+(!lkd?'ul':'')+'" data-lk="0">🔓 Unlocked</span></div>';lkb.querySelectorAll('.lto').forEach(b=>b.addEventListener('click',()=>{const sl=b.dataset.lk==='1';const k=lk(o,CS);if(sl)UL.delete(k);else UL.add(k);rdrSA();}));wrapper.appendChild(lkb);}
   const tblWrap=document.createElement('div');tblWrap.style.cssText='overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px';
   const tbl=document.createElement('table');tbl.className='ext';tbl.style.minWidth='520px';tbl.innerHTML='<thead><tr><th style="width:3%"></th><th style="width:4%"></th><th style="width:23%">Exercise</th><th style="width:5%"></th><th style="width:9%">Sets</th><th style="width:10%">Reps</th><th style="width:10%">kg</th><th style="width:36%">Flag</th></tr></thead><tbody id="tb"></tbody></table>';tblWrap.appendChild(tbl);wrapper.appendChild(tblWrap);
   const existingNote=NT['n_'+o]||'';
-  const nta=document.createElement('textarea');nta.className='nt';nta.id='nt';nta.placeholder='Session notes…';if(lkd)nta.disabled=true;nta.style.display=existingNote?'block':'none';nta.value=existingNote;wrapper.appendChild(nta);
-  if(!lkd){const aeb=document.createElement('button');aeb.className='add-ex';aeb.style.marginTop='0';aeb.textContent='+ Add exercise';aeb.addEventListener('click',addExRow);const ntb=document.createElement('button');ntb.className='add-ex';ntb.style.marginTop='0';ntb.textContent='＋ Session note';if(existingNote)ntb.style.display='none';ntb.addEventListener('click',()=>{nta.style.display='block';nta.focus();ntb.style.display='none';});const ar=document.createElement('div');ar.className='ar';const svb=document.createElement('button');svb.className='svb';svb.textContent='Save session';svb.addEventListener('click',saveS);ar.appendChild(svb);ar.appendChild(aeb);ar.appendChild(ntb);
+  const nta=document.createElement('textarea');nta.className='nt';nta.id='nt';nta.placeholder='Session notes…';if(lkd)nta.disabled=true;nta.style.display='block';nta.value=existingNote;
+  if(!lkd){const aeb=document.createElement('button');aeb.className='add-ex';aeb.style.marginTop='0';aeb.textContent='+ Add exercise';aeb.addEventListener('click',addExRow);const ntb=document.createElement('button');ntb.className='add-ex';ntb.style.marginTop='0';ntb.textContent='＋ Session note';if(existingNote)ntb.style.display='none';ntb.addEventListener('click',()=>{nta.style.display='block';nta.focus();ntb.style.display='none';});const ar=document.createElement('div');ar.className='ar';const svb=document.createElement('button');svb.className='svb';svb.textContent='Save session';svb.addEventListener('click',saveS);ar.appendChild(svb);ar.appendChild(aeb);
     // Set as default — saves current exercise list as the default for this session type
     const dfb=document.createElement('button');dfb.className='add-ex';dfb.style.cssText='margin-top:0;border-style:dashed;opacity:.6';dfb.textContent='⊙ Set as default for '+CS;
     dfb.addEventListener('click',()=>{
@@ -1182,8 +1235,7 @@ function rdrSA(){
     });
     ar.appendChild(dfb);wrapper.appendChild(ar);}
   rdrTable();updBadge();
-  const sdivEl=document.createElement('div');sdivEl.className='sdiv';area.appendChild(sdivEl);
-  const aw=document.createElement('div');aw.className='act-w';rdrAct(aw,o);area.appendChild(aw);
+  const aw=document.createElement('div');aw.className='act-w';rdrAct(aw,o);area.appendChild(mkSide(aw,cb,nta));
 }
 function rdrStabs(){
   const el=document.getElementById('st');if(!el)return;el.innerHTML='';
@@ -1246,7 +1298,7 @@ function gF(wt,rp,sets,pw,pr,ps,tg,id){
 function fH(arr){if(!arr||!arr.length)return '<span class="fl fn">—</span>';return '<div class="flags">'+arr.map(f=>'<span class="fl '+f.c+'">'+f.l+'</span>').join('')+'</div>';}
 function rdrTable(){
   const sd=document.getElementById('sd');const tb=document.getElementById('tb');if(!tb)return;
-  const o=aOff();if(sd){sd.style.borderLeftColor=SC[CS];sd.textContent=sessMeta(CS).l+' — '+sessMeta(CS).d;}tb.innerHTML='';
+  const o=aOff();if(sd){const m=sessMeta(CS);sd.innerHTML='<b>'+m.d+'</b><span>'+m.l+' · '+fmt(dfo(o))+'</span>';}tb.innerHTML='';
   const ids=gSEX(o,CS);const lkd=isLk(o,CS);
   document.onclick=e=>{if(APC&&!APC.contains(e.target)){const p=APC.querySelector('.pkr');if(p)p.classList.remove('open');APC=null;}};
   ids.forEach((id,idx)=>{
@@ -1366,7 +1418,7 @@ function wireReorder(tbody,o,s){
     });
   });
 }
-function updPB(){const o=aOff();const bar=document.getElementById('pb');if(!bar)return;const ids=gSEX(o,CS).filter(id=>id&&!id.startsWith('__new__'));const acc=ids.filter(id=>CK[ckk(o,CS,id)]||SK[skk(o,CS,id)]).length;bar.style.width=Math.round(acc/Math.max(ids.length,1)*100)+'%';bar.className='pbi c-'+CS.toLowerCase();}
+function updPB(){const o=aOff();const bar=document.getElementById('pb');if(!bar)return;const ids=gSEX(o,CS).filter(id=>id&&!id.startsWith('__new__'));const acc=ids.filter(id=>CK[ckk(o,CS,id)]||SK[skk(o,CS,id)]).length;bar.style.width=Math.round(acc/Math.max(ids.length,1)*100)+'%';const pc=document.getElementById('pcnt');if(pc)pc.textContent=acc+' / '+ids.length+' done';bar.className='pbi c-'+CS.toLowerCase();}
 function saveS(){const o=aOff();if(isR(o)){toast('Rest day');return;}if(isLk(o,CS)){toast('Session locked');return;}const ids=gSEX(o,CS);let n=0;ids.forEach((id,idx)=>{if(!id||id.startsWith('__new__'))return;if(SK[skk(o,CS,id)])return;const wi=document.querySelector('[data-eid="'+id+'"][data-f="w"]');const ri=document.querySelector('[data-eid="'+id+'"][data-f="r"]');const wv=wi&&wi.value!==''?parseFloat(wi.value):null;const rv=ri&&ri.value!==''?parseInt(ri.value):null;if(wv!==null||rv!==null){DT[dkd(o,CS,id)]=[wv,rv];n++;}const si=document.querySelector('[data-field="sets"][data-idx="'+idx+'"]');if(si&&si.value){const ov=OV[ovk(o,CS,id)]||{};OV[ovk(o,CS,id)]={sets:si.value,r:ov.r||lbi(id).r};}});const nt=document.getElementById('nt');const nv=nt?nt.value.trim():(NT['n_'+o]||'');if(nv)NT['n_'+o]=nv;else delete NT['n_'+o];DS[o]=CS;SV[o]=1;if(o<tOff())UL.delete(lk(o,CS));persist();rdrS();rdrSA();toast('Saved — W'+o2w(o)+' '+CS+' ('+n+' exercises)');}
 // Activity
 function rdrAct(container,o){
